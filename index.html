@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Magdi | Electromechanical & BIM Studio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a5f;
+      --accent: #b45309;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding: 22px 14px 70px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.96); border: 1px solid var(--border);
+      padding: 12px 18px; border-radius: 14px; position: sticky; top: 12px; z-index: 20;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav a:hover { color: var(--primary); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn, input, select, textarea {
+      font-family: inherit; font-size: 0.88rem; border-radius: 10px; border: 1px solid var(--border);
+    }
+    button, .btn {
+      background: var(--surface-alt); color: var(--text); padding: 8px 13px; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    .hero, section, .studio-panel {
+      margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px; box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(180,83,9,0.1); color: var(--accent); font-size: 0.84rem; font-weight: 700;
+    }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); color: var(--primary); margin-top: 10px; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .summary { color: var(--muted); margin-top: 10px; max-width: 960px; }
+    h2 {
+      font-size: 1.25rem; color: var(--primary); margin-bottom: 14px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--surface-alt);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { font-size: 1.04rem; color: var(--primary); margin-bottom: 4px; }
+    .meta { color: var(--accent); font-size: 0.83rem; font-weight: 600; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .studio-panel { display: none; border-color: var(--accent); }
+    .studio-panel.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+    input, select, textarea { width: 100%; padding: 9px 11px; background: #fff; color: var(--text); }
+    textarea { min-height: 76px; resize: vertical; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 680px; width: 100%; padding: 24px;
+    }
+    ul { padding-inline-start: 18px; color: var(--muted); }
+    li { margin-bottom: 5px; }
+    .toast {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; background: var(--primary); color: #fff;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; opacity: 0; transition: all 0.25s ease; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <nav class="nav">
+        <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+        <a href="#automation" data-ar="الأتمتة والـ BIM" data-en="BIM & Automation">الأتمتة والـ BIM</a>
+        <a href="#contact" data-ar="التواصل" data-en="Contact">التواصل</a>
+      </nav>
+      <div class="actions">
+        <button id="langBtn" onclick="toggleLang()">English</button>
+        <button class="btn-accent" onclick="toggleStudio()" data-ar="وضع التحكم" data-en="Edit Studio">وضع التحكم</button>
+        <a class="btn" href="Mohamed_Magdi_CV.pdf" download data-ar="نسخة CV (PDF)" data-en="CV (PDF)">نسخة CV (PDF)</a>
+      </div>
+    </div>
+
+    <div class="studio-panel" id="studioPanel">
+      <h2 data-ar="لوحة التحكم السريعة (حفظ محلي + تصدير/استيراد projects.json)" data-en="Quick Studio (Local Save + Export/Import projects.json)">لوحة التحكم السريعة (حفظ محلي + تصدير/استيراد projects.json)</h2>
+      <div class="form-grid">
+        <input id="pTitleAr" placeholder="اسم المشروع (عربي)" />
+        <input id="pTitleEn" placeholder="Project Title (EN)" />
+        <select id="pRegion">
+          <option value="healthcare">Healthcare / مستشفيات</option>
+          <option value="makkah-jeddah">Makkah & Jeddah / مكة وجدة</option>
+          <option value="riyadh">Riyadh / الرياض</option>
+          <option value="towers">Towers / أبراج</option>
+        </select>
+        <input id="pMetaAr" placeholder="النطاق المختصر (عربي)" />
+        <input id="pMetaEn" placeholder="Short Scope (EN)" />
+        <input id="pBulletsAr" placeholder="نقاط النطاق (افصل بـ | )" />
+      </div>
+      <div class="form-grid">
+        <textarea id="pDescAr" placeholder="وصف المشروع (عربي)"></textarea>
+        <textarea id="pDescEn" placeholder="Project Description (EN)"></textarea>
+      </div>
+      <div class="row">
+        <button class="btn-primary" onclick="addOrSaveProject()" data-ar="إضافة / حفظ مشروع" data-en="Add / Save Project">إضافة / حفظ مشروع</button>
+        <button onclick="exportJSON()" data-ar="تصدير projects.json" data-en="Export projects.json">تصدير projects.json</button>
+        <label class="btn" style="margin:0;">
+          <span data-ar="استيراد JSON" data-en="Import JSON">استيراد JSON</span>
+          <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;" />
+        </label>
+        <button onclick="resetDefault()" data-ar="استعادة الافتراضي" data-en="Reset Default">استعادة الافتراضي</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="badge" id="badgeText">Al Bawariq Al Arabia Contracting & Trading — Riyadh • 3 Years in KSA</span>
+      <h1 id="heroName">Mohamed Magdi El Metwaly El Sherbiny</h1>
+      <div class="subtitle" id="heroRole">مهندس إلكتروميكانيك كامل (HVAC، MEP، والكهرباء) وأتمتة BIM</div>
+      <p class="summary" id="heroSummary">
+        منصة تعريفية لأعمالي في الإلكتروميكانيك الكامل، مراجعة المقايسات (BOQ)، أوامر التغيير، مطابقة المستخلصات، وأتمتة رسومات وحسابات HVAC عبر AutoLISP وPython/Dynamo وpyRevit.
+      </p>
+    </header>
+
+    <section id="projects">
+      <h2 data-ar="معرض المشاريع والأعمال" data-en="Projects & Work Showcase">معرض المشاريع والأعمال</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProjects('all', this)" data-ar="الكل" data-en="All">الكل</button>
+        <button class="filter-btn" onclick="filterProjects('healthcare', this)" data-ar="طبي / مستشفيات" data-en="Healthcare">طبي / مستشفيات</button>
+        <button class="filter-btn" onclick="filterProjects('makkah-jeddah', this)" data-ar="مكة وجدة" data-en="Makkah & Jeddah">مكة وجدة</button>
+        <button class="filter-btn" onclick="filterProjects('riyadh', this)" data-ar="الرياض" data-en="Riyadh">الرياض</button>
+        <button class="filter-btn" onclick="filterProjects('towers', this)" data-ar="أبراج" data-en="Towers">أبراج</button>
+      </div>
+      <div class="grid-2" id="projectsGrid"></div>
+    </section>
+
+    <section id="automation">
+      <h2 data-ar="الأدوات والأتمتة والاعتمادات" data-en="Tools, Automation & Credentials">الأدوات والأتمتة والاعتمادات</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3 data-ar="BIM & Automation" data-en="BIM & Automation">BIM & Automation</h3>
+            <p>AutoCAD (Single-line), Carrier HAP, Revit 2024/2026, Navisworks 2026, AutoLISP, Python/Dynamo, pyRevit / RevitMCP.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3 data-ar="الشهادات والخبرات الأكاديمية" data-en="Credentials">الشهادات والخبرات الأكاديمية</h3>
+            <p>B.Sc. Mechanical Engineering (Kafrelsheikh University) • Autodesk ATC (Forma Cloud, Navisworks 2026, Revit MEP 2026) • EGY CET • Arab Contractors, West Delta, Delta Sugar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 data-ar="التواصل" data-en="Contact">التواصل</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Company / الشركة</h3>
+            <p>0531396033 — magdi@albawariq.com</p>
+          </div>
+          <div class="row">
+            <a class="btn" href="tel:+966531396033">Call</a>
+            <a class="btn" target="_blank" href="https://wa.me/966531396033">WhatsApp</a>
+            <button onclick="copyText('magdi@albawariq.com')">Copy Email</button>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Personal & LinkedIn</h3>
+            <p>0542312502 — medo10361396@gmail.com</p>
+          </div>
+          <div class="row">
+            <a class="btn" href="tel:+966542312502">Call</a>
+            <a class="btn" target="_blank" href="https://wa.me/966542312502">WhatsApp</a>
+            <a class="btn" target="_blank" href="https://www.linkedin.com/in/mohmed-magdi-3a083820a">LinkedIn</a>
+            <button onclick="copyText('medo10361396@gmail.com')">Copy Gmail</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <h3 id="modalTitle" style="color:var(--primary);"></h3>
+          <div class="meta" id="modalMeta"></div>
+        </div>
+        <button onclick="closeModal()">✕</button>
+      </div>
+      <p id="modalDesc" style="color:var(--muted); margin:10px 0;"></p>
+      <ul id="modalBullets"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'mm_studio_data_v1';
+    let isAr = true;
+    let activeRegion = 'all';
+    let editIndex = null;
+    let stateData = null;
+
+    async function loadInitialData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        stateData = JSON.parse(saved);
+        renderAll();
+        return;
+      }
+      try {
+        const res = await fetch('projects.json');
+        stateData = await res.json();
+      } catch (e) {
+        stateData = { profile: {}, projects: [] };
+      }
+      renderAll();
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+    }
+
+    function renderAll() {
+      const p = stateData.profile || {};
+      document.getElementById('heroName').textContent = p.name || 'Mohamed Magdi El Metwaly El Sherbiny';
+      document.getElementById('heroRole').textContent = isAr ? (p.role_ar || '') : (p.role_en || '');
+      document.getElementById('badgeText').textContent = `${p.company || ''} — ${isAr ? (p.location_ar || '') : (p.location_en || '')}`;
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const list = activeRegion === 'all' ? stateData.projects : stateData.projects.filter(x => x.region === activeRegion);
+      grid.innerHTML = list.map((proj) => {
+        const idx = stateData.projects.indexOf(proj);
+        return `
+          <div class="card">
+            <div>
+              <h3>${isAr ? proj.arTitle : proj.enTitle}</h3>
+              <div class="meta">${isAr ? proj.arMeta : proj.enMeta}</div>
+              <p>${isAr ? proj.arDesc : proj.enDesc}</p>
+            </div>
+            <div class="row">
+              <button onclick="openModal(${idx})">${isAr ? 'التفاصيل' : 'Details'}</button>
+              <button onclick="editProject(${idx})">${isAr ? 'تعديل' : 'Edit'}</button>
+              <button onclick="deleteProject(${idx})">${isAr ? 'حذف' : 'Delete'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStudio() {
+      document.getElementById('studioPanel').classList.toggle('open');
+    }
+
+    function editProject(idx) {
+      const proj = stateData.projects[idx];
+      editIndex = idx;
+      document.getElementById('studioPanel').classList.add('open');
+      document.getElementById('pTitleAr').value = proj.arTitle || '';
+      document.getElementById('pTitleEn').value = proj.enTitle || '';
+      document.getElementById('pRegion').value = proj.region || 'riyadh';
+      document.getElementById('pMetaAr').value = proj.arMeta || '';
+      document.getElementById('pMetaEn').value = proj.enMeta || '';
+      document.getElementById('pDescAr').value = proj.arDesc || '';
+      document.getElementById('pDescEn').value = proj.enDesc || '';
+      document.getElementById('pBulletsAr').value = (proj.arBullets || []).join(' | ');
+    }
+
+    function addOrSaveProject() {
+      const bulletsAr = document.getElementById('pBulletsAr').value.split('|').map(s => s.trim()).filter(Boolean);
+      const item = {
+        id: 'proj-' + Date.now(),
+        region: document.getElementById('pRegion').value,
+        arTitle: document.getElementById('pTitleAr').value.trim() || 'مشروع جديد',
+        enTitle: document.getElementById('pTitleEn').value.trim() || 'New Project',
+        arMeta: document.getElementById('pMetaAr').value.trim() || 'إلكتروميكانيك',
+        enMeta: document.getElementById('pMetaEn').value.trim() || 'Electromechanical',
+        arDesc: document.getElementById('pDescAr').value.trim() || '',
+        enDesc: document.getElementById('pDescEn').value.trim() || '',
+        arBullets: bulletsAr,
+        enBullets: bulletsAr
+      };
+      if (editIndex !== null) {
+        stateData.projects[editIndex] = item;
+        editIndex = null;
+      } else {
+        stateData.projects.unshift(item);
+      }
+      saveLocal();
+      renderProjects();
+      showToast(isAr ? 'تم الحفظ محلياً' : 'Saved locally');
+    }
+
+    function deleteProject(idx) {
+      stateData.projects.splice(idx, 1);
+      saveLocal();
+      renderProjects();
+      showToast(isAr ? 'تم الحذف' : 'Deleted');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(stateData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'projects.json';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        stateData = JSON.parse(reader.result);
+        saveLocal();
+        renderAll();
+        showToast(isAr ? 'تم استيراد JSON' : 'JSON imported');
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      editIndex = null;
+      await loadInitialData();
+      showToast(isAr ? 'تمت الاستعادة' : 'Reset complete');
+    }
+
+    function filterProjects(region, btn) {
+      activeRegion = region;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects();
+    }
+
+    function openModal(idx) {
+      const p = stateData.projects[idx];
+      document.getElementById('modalTitle').textContent = isAr ? p.arTitle : p.enTitle;
+      document.getElementById('modalMeta').textContent = isAr ? p.arMeta : p.enMeta;
+      document.getElementById('modalDesc').textContent = isAr ? p.arDesc : p.enDesc;
+      const b = isAr ? (p.arBullets || []) : (p.enBullets || []);
+      document.getElementById('modalBullets').innerHTML = b.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'العربية';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(val) {
+      navigator.clipboard.writeText(val);
+      showToast(isAr ? 'تم النسخ: ' + val : 'Copied: ' + val);
+    }
+
+    loadInitialData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "profile": {
+    "name": "Mohamed Magdi El Metwaly El Sherbiny",
+    "role_ar": "مهندس إلكتروميكانيك كامل (HVAC، MEP، والكهرباء) وأتمتة BIM",
+    "role_en": "Full Electromechanical Engineer (HVAC, MEP & Electrical) & BIM Automation",
+    "company": "Al Bawariq Al Arabia Contracting & Trading (البوارق العربية للمقاولات / للتجارة)",
+    "location_ar": "الرياض، المملكة العربية السعودية • 3 سنوات في المملكة",
+    "location_en": "Riyadh, Saudi Arabia • 3 Years in KSA",
+    "contact": {
+      "company_phone": "0531396033",
+      "company_email": "magdi@albawariq.com",
+      "personal_phone": "0542312502",
+      "personal_email": "medo10361396@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/mohmed-magdi-3a083820a"
+    },
+    "cv_pdf": "Mohamed_Magdi_CV.pdf"
+  },
+  "projects": [
+    {
+      "id": "rabiya-hospital",
+      "region": "healthcare",
+      "arTitle": "مشروع مستشفى رابية الطبية",
+      "enTitle": "Rabiya Medical Hospital",
+      "arMeta": "إلكتروميكانيك كامل • غازات طبية • ووتر ميست • بويلر وخزانات وقود • كهرباء ومولدات",
+      "enMeta": "Full Electromechanical • Medical Gases • Water Mist • Boilers & Fuel Tanks • Power & Gensets",
+      "arDesc": "إدارة وتنسيق جميع الأنظمة الطبية والميكانيكية والكهربائية ومتابعة الاعتمادات ومطابقة المستخلصات.",
+      "enDesc": "Full electromechanical delivery covering medical, mechanical, electrical systems, submittals, and payment certificate audits.",
+      "arBullets": [
+        "الغازات الطبية وأنظمة Water Mist",
+        "الغلايات (Boilers) وخزانات الوقود (Fuel Tanks) والتكييف والسباكة",
+        "كافة أنظمة الكهرباء والمولدات ومطابقة مستخلصات المقاولين"
+      ],
+      "enBullets": [
+        "Medical gases and Water Mist fire-suppression systems",
+        "Boilers, fuel tanks, HVAC, and plumbing systems",
+        "Complete electrical systems, generators, and payment ledger reconciliations"
+      ]
+    },
+    {
+      "id": "masar-plot-60",
+      "region": "makkah-jeddah",
+      "arTitle": "مشروع برج مسار – قطعة 60 (العبيكان)",
+      "enTitle": "Masar Tower – Plot 60 (Obeikan)",
+      "arMeta": "مكة المكرمة • إلكتروميكانيك كامل، RFIs ومطابقة BOQ",
+      "enMeta": "Makkah • Full Electromechanical, RFIs & BOQ",
+      "arDesc": "تدقيق المخططات الميكانيكية والكهربائية، حصر الفروقات، إعداد حزم RFIs، ومطابقة بنود المقايسة.",
+      "enDesc": "Electromechanical audits, gap analysis, RFI packages, and BOQ reconciliations.",
+      "arBullets": [
+        "حزمة مراجعة RFIs (BAT-MASAR60-MEP-RFI-001)",
+        "اكتشاف الفروقات بين المخططات والمقايسة",
+        "مراجعة الأحمال والتنسيق الهندسي"
+      ],
+      "enBullets": [
+        "RFI review package (BAT-MASAR60-MEP-RFI-001)",
+        "Drawing-to-BOQ discrepancy detection",
+        "Load checks and multidisciplinary coordination"
+      ]
+    },
+    {
+      "id": "masar-makkah",
+      "region": "makkah-jeddah",
+      "arTitle": "مشروع مسار مكة المكرمة",
+      "enTitle": "Masar Makkah Project",
+      "arMeta": "مكة المكرمة • تنسيق إلكتروميكانيك وتجهيز ملفات",
+      "enMeta": "Makkah • Electromechanical Coordination",
+      "arDesc": "متابعة المخرجات الهندسية وتنسيق الأنظمة الميكانيكية والكهربائية وتنظيم مستندات التنفيذ.",
+      "enDesc": "Deliverables tracking, electromechanical coordination, and execution documentation.",
+      "arBullets": [
+        "تنظيم حزم المخططات والمراجعات",
+        "تنسيق الواجهات الميكانيكية والكهربائية"
+      ],
+      "enBullets": [
+        "Drawing and review package organization",
+        "Mechanical-electrical interface coordination"
+      ]
+    },
+    {
+      "id": "sulimania-tower",
+      "region": "riyadh",
+      "arTitle": "مشروع برج السليمانية – العجلان",
+      "enTitle": "Al Sulimania Tower – Al Ajlan",
+      "arMeta": "الرياض • إلكتروميكانيك وتنسيق",
+      "enMeta": "Riyadh • Electromechanical Coordination",
+      "arDesc": "تنسيق الأنظمة الميكانيكية والكهربائية والمخططات ضمن نطاق أبراج الرياض.",
+      "enDesc": "Mechanical and electrical system coordination within Riyadh tower scope.",
+      "arBullets": [
+        "مراجعة مسارات الأنظمة والمناور",
+        "تنسيق المخرجات مع فريق العمل"
+      ],
+      "enBullets": [
+        "System routing and shaft coordination",
+        "Deliverable alignment with project team"
+      ]
+    },
+    {
+      "id": "al-qasr-riyadh",
+      "region": "riyadh",
+      "arTitle": "مشروع القصر – الرياض",
+      "enTitle": "Al Qasr Project – Riyadh",
+      "arMeta": "الرياض • إلكتروميكانيك كامل",
+      "enMeta": "Riyadh • Full Electromechanical",
+      "arDesc": "مراجعة وتنسيق الأعمال الميكانيكية والكهربائية والتنفيذية.",
+      "enDesc": "Mechanical, electrical, and execution coordination.",
+      "arBullets": [
+        "تدقيق البنود والمخططات",
+        "متابعة التنفيذ والتنسيق"
+      ],
+      "enBullets": [
+        "Scope and drawing verification",
+        "Execution and coordination follow-up"
+      ]
+    },
+    {
+      "id": "hail-qamat",
+      "region": "riyadh",
+      "arTitle": "مشروع الحائل وقامات (أنس بن مالك)",
+      "enTitle": "Hail & Qamat (Anas Bin Malik)",
+      "arMeta": "إلكتروميكانيك وتنسيق مشاريع",
+      "enMeta": "Electromechanical & Project Coordination",
+      "arDesc": "إدارة ملفات ومخططات المشاريع وتنسيق الأعمال التابعة لقامات والحائل.",
+      "enDesc": "Drawing, documentation, and coordination management for Qamat and Hail scopes.",
+      "arBullets": [
+        "أرشفة ومراجعة المخططات",
+        "تنسيق المتطلبات الفنية"
+      ],
+      "enBullets": [
+        "Drawing archiving and review",
+        "Technical requirement coordination"
+      ]
+    },
+    {
+      "id": "bank-branches",
+      "region": "riyadh",
+      "arTitle": "مشروع بنك النخيل والغدير",
+      "enTitle": "Al Nakheel & Al Ghadeer Bank Branches",
+      "arMeta": "الرياض • HVAC، MEP والكهرباء",
+      "enMeta": "Riyadh • HVAC, MEP & Electrical",
+      "arDesc": "تنسيق وتدقيق الأعمال الميكانيكية والكهربائية والمقايسات للفروع البنكية.",
+      "enDesc": "Mechanical, electrical, and BOQ coordination for bank branches.",
+      "arBullets": [
+        "مراجعة المقايسات والبدائل الفنية",
+        "تنسيق التكييف والكهرباء والسباكة"
+      ],
+      "enBullets": [
+        "BOQ and technical alternative reviews",
+        "HVAC, electrical, and plumbing alignment"
+      ]
+    },
+    {
+      "id": "manayer-4",
+      "region": "riyadh",
+      "arTitle": "مناير 4 – الملقا",
+      "enTitle": "Manayer 4 – Al Malqa",
+      "arMeta": "الرياض • إلكتروميكانيك، اعتمادات وتنفيذ",
+      "enMeta": "Riyadh • Electromechanical, Submittals & Site",
+      "arDesc": "متابعة الاعتمادات الفنية، بدائل المواد، وتنسيق الأعمال الميكانيكية والكهربائية بالموقع.",
+      "enDesc": "Submittals, material compliance, and electromechanical site coordination.",
+      "arBullets": [
+        "متابعة الاعتمادات والمواد",
+        "تنسيق التنفيذ الميداني"
+      ],
+      "enBullets": [
+        "Submittal and material tracking",
+        "Field execution coordination"
+      ]
+    },
+    {
+      "id": "khawalid-majdiah",
+      "region": "towers",
+      "arTitle": "برج خوالد 25 وبرج الماجدية",
+      "enTitle": "Khawalid 25 Tower & Al Majdiah Tower",
+      "arMeta": "أبراج • إلكتروميكانيك وBIM",
+      "enMeta": "Towers • Electromechanical & BIM",
+      "arDesc": "مشاريع أبراج ضمن سجل الأعمال والنماذج الهندسية والتنسيق.",
+      "enDesc": "Tower scopes within the electromechanical and BIM archive.",
+      "arBullets": [
+        "تنظيم النماذج والمخططات",
+        "دعم المراجعات الفنية"
+      ],
+      "enBullets": [
+        "Model and drawing organization",
+        "Technical review support"
+      ]
+    },
+    {
+      "id": "arena-tower",
+      "region": "towers",
+      "arTitle": "مشروع أرينا ومشروع البرج",
+      "enTitle": "Arena Project & Tower Project",
+      "arMeta": "إلكتروميكانيك • قيد استكمال التفاصيل",
+      "enMeta": "Electromechanical • Details Pending",
+      "arDesc": "مشاريع ضمن سجل التنسيق؛ جاهزة لإضافة تفاصيل الأنظمة النهائية قبل النشر.",
+      "enDesc": "Scopes in coordination archive; ready for final system details before publishing.",
+      "arBullets": [
+        "إضافة النطاق التفصيلي والأنظمة عند الاعتماد"
+      ],
+      "enBullets": [
+        "Detailed scope and systems to be added upon approval"
+      ]
+    }
+  ]
+}
