@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Magdi | Electromechanical & BIM Engineer</title>
+  <meta name="description" content="Executive portfolio for Mohamed Magdi El Metwaly El Sherbiny — Full Electromechanical (HVAC, MEP, Electrical) & BIM Automation Engineer in Riyadh, Saudi Arabia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a5f;
+      --primary-dark: #0f2540;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.1);
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Cairo", "Inter", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body { font-family: "Inter", "Cairo", "Segoe UI", sans-serif; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 70px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--primary); font-weight: 800; font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 3px;
+      background: var(--accent); transform: rotate(45deg); display: inline-block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 20px; flex-wrap: nowrap;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.92rem;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    button, .btn {
+      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    button:hover, .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .btn-accent:hover { background: #92400e; color: #fff; border-color: #92400e; }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: #fff; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(180, 83, 9, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.14), transparent 40%),
+        linear-gradient(135deg, #0f2540 0%, #1e3a5f 60%, #162e4d 100%);
+      color: #fff;
+      padding: 78px 0 68px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      color: #fde68a; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.2; font-weight: 800; margin-bottom: 12px;
+    }
+    .hero-role {
+      font-size: clamp(1.08rem, 2vw, 1.32rem); color: #fcd34d; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero-desc {
+      font-size: 1.02rem; color: #e2e8f0; max-width: 780px; margin-bottom: 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Stats Strip */
+    .stats-wrap { margin-top: -34px; position: relative; z-index: 5; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-label { font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 68px 0 10px; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-eyebrow {
+      color: var(--accent); font-weight: 700; font-size: 0.84rem;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem); color: var(--primary); font-weight: 800; margin-top: 4px;
+    }
+    .sec-head p { color: var(--muted); max-width: 700px; margin-top: 6px; font-size: 0.96rem; }
+
+    /* Services / Expertise */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.15rem; margin-bottom: 14px;
+    }
+    .service-card h3 { color: var(--primary); font-size: 1.08rem; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Filters & Projects */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn { background: var(--surface); color: var(--muted); }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 16px rgba(15,23,42,0.03);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .project-top {
+      height: 6px; background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .project-body { padding: 20px; flex: 1; }
+    .project-cat {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .project-card h3 { color: var(--primary); font-size: 1.08rem; margin-bottom: 6px; }
+    .project-meta { color: #64748b; font-size: 0.84rem; font-weight: 600; margin-bottom: 10px; }
+    .project-card p { color: var(--muted); font-size: 0.92rem; }
+    .project-foot {
+      padding: 14px 20px; border-top: 1px solid var(--surface-alt);
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      background: #fafcff;
+    }
+
+    /* Credentials & BIM Pills */
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--primary);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.03);
+    }
+    .contact-item { margin-bottom: 16px; }
+    .contact-item h4 { color: var(--primary); font-size: 0.96rem; margin-bottom: 4px; }
+    .contact-item p { color: var(--muted); font-size: 0.92rem; }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; font-family: inherit; font-size: 0.9rem;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); background: #fff; }
+    textarea { min-height: 100px; resize: vertical; }
+
+    /* Studio Panel (hidden by default) */
+    .studio-panel {
+      display: none; margin: 22px 0; padding: 22px;
+      background: #fffbeb; border: 1px solid #fcd34d; border-radius: var(--radius);
+    }
+    .studio-panel.open { display: block; }
+    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 18px; max-width: 680px; width: 100%;
+      padding: 26px; box-shadow: 0 25px 60px rgba(15,23,42,0.28);
+    }
+    .modal ul { padding-inline-start: 20px; color: var(--muted); margin-top: 10px; }
+    .modal li { margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      margin-top: 64px; padding: 28px 0; border-top: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; inset-inline-end: 20px;
+      background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 70;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero { padding: 54px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>Mohamed Magdi</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services" data-ar="التخصصات" data-en="Expertise">التخصصات</a>
+        <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+        <a href="#bim" data-ar="BIM والأتمتة" data-en="BIM & Automation">BIM والأتمتة</a>
+        <a href="#credentials" data-ar="الشهادات" data-en="Credentials">الشهادات</a>
+        <a href="#contact" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langBtn" onclick="toggleLang()">English</button>
+        <a class="btn btn-primary" href="Mohamed_Magdi_CV.pdf" download data-ar="تحميل CV" data-en="Download CV">تحميل CV</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge" id="badgeText">Al Bawariq Al Arabia Contracting & Trading — Riyadh • 3 Years in KSA</div>
+      <h1 id="heroName">Mohamed Magdi El Metwaly El Sherbiny</h1>
+      <div class="hero-role" id="heroRole">مهندس إلكتروميكانيك كامل (HVAC، MEP، والكهرباء) وأتمتة BIM</div>
+      <p class="hero-desc" data-ar="أعمل في المملكة العربية السعودية منذ 3 سنوات على تنفيذ وتنسيق ومراجعة المشاريع الكهروميكانيكية المتكاملة (التكييف، السباكة، الحريق، الغازات الطبية، والكهرباء والمولدات)، مع تطوير أدوات أتمتة هندسية عبر AutoLISP وPython/Dynamo وpyRevit." data-en="Based in Saudi Arabia for 3 years, delivering full electromechanical engineering scopes (HVAC, plumbing, firefighting, medical gases, and electrical/generators), BOQ reconciliation, and BIM automation workflows with AutoLISP, Python/Dynamo, and pyRevit.">
+        أعمل في المملكة العربية السعودية منذ 3 سنوات على تنفيذ وتنسيق ومراجعة المشاريع الكهروميكانيكية المتكاملة (التكييف، السباكة، الحريق، الغازات الطبية، والكهرباء والمولدات)، مع تطوير أدوات أتمتة هندسية عبر AutoLISP وPython/Dynamo وpyRevit.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#projects" data-ar="استعرض المشاريع" data-en="Explore Projects">استعرض المشاريع</a>
+        <a class="btn btn-ghost" href="#contact" data-ar="تواصل مباشر" data-en="Direct Contact">تواصل مباشر</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label" data-ar="سنوات خبرة في المملكة" data-en="Years in Saudi Arabia">سنوات خبرة في المملكة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label" data-ar="مشاريع كبرى ومنفذة" data-en="Major MEP Projects">مشاريع كبرى ومنفذة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15+</div>
+        <div class="stat-label" data-ar="مستخلص تم تدقيقه ومطابقته" data-en="Payment Certs Reconciled">مستخلص تم تدقيقه ومطابقته</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">ATC</div>
+        <div class="stat-label" data-ar="شهادات Autodesk 2026" data-en="Autodesk 2026 Certified">شهادات Autodesk 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Services -->
+    <section id="services">
+      <div class="sec-head">
+        <div class="sec-eyebrow" data-ar="مجالات العمل" data-en="Core Capabilities">مجالات العمل</div>
+        <h2 data-ar="خدمات وخبرات هندسية متكاملة" data-en="Integrated Electromechanical Expertise">خدمات وخبرات هندسية متكاملة</h2>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="icon-box">01</div>
+          <h3 data-ar="الإلكتروميكانيك الكامل (MEP & Electrical)" data-en="Full Electromechanical (MEP & Electrical)">الإلكتروميكانيك الكامل (MEP & Electrical)</h3>
+          <p data-ar="تصميم وتنسيق وتنفيذ أنظمة HVAC، السباكة، الحريق، الغازات الطبية، Water Mist، الغلايات وخزانات الوقود، وكافة أنظمة الكهرباء والمولدات." data-en="End-to-end delivery across HVAC, plumbing, firefighting, medical gases, water mist, boilers, fuel tanks, electrical systems, and generators.">تصميم وتنسيق وتنفيذ أنظمة HVAC، السباكة، الحريق، الغازات الطبية، Water Mist، الغلايات وخزانات الوقود، وكافة أنظمة الكهرباء والمولدات.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-box">02</div>
+          <h3 data-ar="التسعير والمقايسات وهندسة القيمة" data-en="Costing, BOQ & Value Engineering">التسعير والمقايسات وهندسة القيمة</h3>
+          <p data-ar="مراجعة المقايسات (BOQ) واكتشاف الفروقات والبنود الناقصة، إعداد أوامر التغيير (VOs)، ومطابقة مستخلصات مقاولي الباطن بدقة." data-en="BOQ reconciliation, gap detection, variation orders (VOs), value engineering studies, and subcontractor payment certificate audits.">مراجعة المقايسات (BOQ) واكتشاف الفروقات والبنود الناقصة، إعداد أوامر التغيير (VOs)، ومطابقة مستخلصات مقاولي الباطن بدقة.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-box">03</div>
+          <h3 data-ar="BIM وأتمتة الرسومات والحسابات" data-en="BIM & Engineering Automation">BIM وأتمتة الرسومات والحسابات</h3>
+          <p data-ar="تطوير روتينات AutoLISP (Single-line ducts) وسكربتات Python/Dynamo وpyRevit لتسريع الشوب دروينج وحساب الأحمال واستخراج الكميات." data-en="Custom AutoLISP routines for single-line shop drawings and Python/Dynamo/pyRevit scripts for automated loads and takeoffs.">تطوير روتينات AutoLISP (Single-line ducts) وسكربتات Python/Dynamo وpyRevit لتسريع الشوب دروينج وحساب الأحمال واستخراج الكميات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="sec-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="sec-eyebrow" data-ar="سجل الأعمال" data-en="Portfolio">سجل الأعمال</div>
+          <h2 data-ar="معرض المشاريع الهندسية" data-en="Engineering Projects Showcase">معرض المشاريع الهندسية</h2>
+        </div>
+        <button class="btn" onclick="toggleStudio()" data-ar="إدارة المشاريع" data-en="Manage Projects">إدارة المشاريع</button>
+      </div>
+
+      <div class="studio-panel" id="studioPanel">
+        <h3 style="color:var(--primary); margin-bottom:10px;" data-ar="وضع التحكم (حفظ محلي + تصدير/استيراد projects.json)" data-en="Edit Studio (Local Save + Export/Import projects.json)">وضع التحكم (حفظ محلي + تصدير/استيراد projects.json)</h3>
+        <div class="studio-grid">
+          <input id="pTitleAr" placeholder="اسم المشروع (عربي)" />
+          <input id="pTitleEn" placeholder="Project Title (EN)" />
+          <select id="pRegion">
+            <option value="healthcare">Healthcare / مستشفيات</option>
+            <option value="makkah-jeddah">Makkah & Jeddah / مكة وجدة</option>
+            <option value="riyadh">Riyadh / الرياض</option>
+            <option value="towers">Towers / أبراج</option>
+          </select>
+          <input id="pMetaAr" placeholder="النطاق المختصر (عربي)" />
+          <input id="pMetaEn" placeholder="Short Scope (EN)" />
+          <input id="pBulletsAr" placeholder="نقاط النطاق (افصل بـ | )" />
+        </div>
+        <div class="studio-grid">
+          <textarea id="pDescAr" placeholder="وصف المشروع (عربي)"></textarea>
+          <textarea id="pDescEn" placeholder="Project Description (EN)"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="addOrSaveProject()" data-ar="حفظ المشروع" data-en="Save Project">حفظ المشروع</button>
+          <button onclick="exportJSON()" data-ar="تصدير projects.json" data-en="Export projects.json">تصدير projects.json</button>
+          <label class="btn" style="margin:0;">
+            <span data-ar="استيراد JSON" data-en="Import JSON">استيراد JSON</span>
+            <input type="file" accept=".json" onchange="importJSON(event)" style="display:none;" />
+          </label>
+          <button onclick="resetDefault()" data-ar="استعادة الافتراضي" data-en="Reset Default">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProjects('all', this)" data-ar="الكل" data-en="All">الكل</button>
+        <button class="filter-btn" onclick="filterProjects('healthcare', this)" data-ar="طبي / مستشفيات" data-en="Healthcare">طبي / مستشفيات</button>
+        <button class="filter-btn" onclick="filterProjects('makkah-jeddah', this)" data-ar="مكة وجدة" data-en="Makkah & Jeddah">مكة وجدة</button>
+        <button class="filter-btn" onclick="filterProjects('riyadh', this)" data-ar="الرياض" data-en="Riyadh">الرياض</button>
+        <button class="filter-btn" onclick="filterProjects('towers', this)" data-ar="أبراج" data-en="Towers">أبراج</button>
+      </div>
+      <div class="grid-2" id="projectsGrid"></div>
+    </section>
+
+    <!-- BIM & Credentials -->
+    <section id="bim">
+      <div class="sec-head">
+        <div class="sec-eyebrow" data-ar="الأدوات والأكواد" data-en="Tech Stack & Standards">الأدوات والأكواد</div>
+        <h2 data-ar="بيئة العمل الهندسية والأتمتة" data-en="BIM, Automation & Engineering Codes">بيئة العمل الهندسية والأتمتة</h2>
+      </div>
+      <div class="pill-wrap">
+        <span class="pill">AutoCAD (Single-line)</span>
+        <span class="pill">Carrier HAP</span>
+        <span class="pill">Revit 2024 / 2026</span>
+        <span class="pill">Navisworks 2026</span>
+        <span class="pill">AutoLISP</span>
+        <span class="pill">Python / Dynamo</span>
+        <span class="pill">pyRevit / RevitMCP</span>
+        <span class="pill">ASHRAE</span>
+        <span class="pill">SMACNA</span>
+        <span class="pill">NFPA</span>
+        <span class="pill">SBC</span>
+        <span class="pill">Civil Defense</span>
+        <span class="pill">IPC / UPC</span>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="sec-head">
+        <div class="sec-eyebrow" data-ar="الاعتمادات" data-en="Credentials">الاعتمادات</div>
+        <h2 data-ar="المؤهلات والشهادات والتدريب الميداني" data-en="Education, Certifications & Internships">المؤهلات والشهادات والتدريب الميداني</h2>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <h3 data-ar="المؤهل الجامعي" data-en="Academic Degree">المؤهل الجامعي</h3>
+          <p data-ar="بكالوريوس الهندسة الميكانيكية (القوى الميكانيكية) — جامعة كفر الشيخ (تقدير جيد جداً 75.00%)." data-en="B.Sc. Mechanical Engineering (Power) — Kafrelsheikh University (Very Good, 75.00%).">بكالوريوس الهندسة الميكانيكية (القوى الميكانيكية) — جامعة كفر الشيخ (تقدير جيد جداً 75.00%).</p>
+        </div>
+        <div class="service-card">
+          <h3 data-ar="شهادات Autodesk ATC" data-en="Autodesk ATC Certificates">شهادات Autodesk ATC</h3>
+          <p>BIM (Forma Cloud) • Navisworks 2026 • REVIT MEP 2026 (Aug–Oct 2026).</p>
+        </div>
+        <div class="service-card">
+          <h3 data-ar="الدورات والتدريبات" data-en="Courses & Internships">الدورات والتدريبات</h3>
+          <p data-ar="EGY CET (HVAC, Fire Fighting, Plumbing, Revit MEP) • المقاولون العرب، غرب الدلتا للكهرباء، الدلتا للسكر." data-en="EGY CET (HVAC, Fire Fighting, Plumbing, Revit MEP) • Arab Contractors, West Delta Electricity, Delta Sugar.">EGY CET (HVAC, Fire Fighting, Plumbing, Revit MEP) • المقاولون العرب، غرب الدلتا للكهرباء، الدلتا للسكر.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="sec-head">
+        <div class="sec-eyebrow" data-ar="تواصل" data-en="Get in Touch">تواصل</div>
+        <h2 data-ar="جاهز للتعاون في مشاريعك الهندسية" data-en="Ready to Collaborate on Your Projects">جاهز للتعاون في مشاريعك الهندسية</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-item">
+            <h4 data-ar="الشركة — البوارق العربية" data-en="Company — Al Bawariq Al Arabia">الشركة — البوارق العربية</h4>
+            <p>0531396033 • magdi@albawariq.com</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <a class="btn" href="tel:+966531396033">Call</a>
+              <a class="btn" target="_blank" href="https://wa.me/966531396033">WhatsApp</a>
+              <button onclick="copyText('magdi@albawariq.com')">Copy Email</button>
+            </div>
+          </div>
+          <div class="contact-item">
+            <h4 data-ar="التواصل الشخصي وLinkedIn" data-en="Personal & LinkedIn">التواصل الشخصي وLinkedIn</h4>
+            <p>0542312502 • medo10361396@gmail.com</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <a class="btn" href="tel:+966542312502">Call</a>
+              <a class="btn" target="_blank" href="https://wa.me/966542312502">WhatsApp</a>
+              <a class="btn" target="_blank" href="https://www.linkedin.com/in/mohmed-magdi-3a083820a">LinkedIn</a>
+              <button onclick="copyText('medo10361396@gmail.com')">Copy Gmail</button>
+            </div>
+          </div>
+        </div>
+        <form class="contact-card" onsubmit="sendWhatsAppMsg(event)">
+          <h3 style="color:var(--primary); margin-bottom:12px;" data-ar="أرسل رسالة مباشرة عبر واتساب" data-en="Send a Direct WhatsApp Message">أرسل رسالة مباشرة عبر واتساب</h3>
+          <div class="form-field">
+            <label data-ar="الاسم / الشركة" data-en="Name / Company">الاسم / الشركة</label>
+            <input id="cName" required placeholder="مثال: م. أحمد / شركة ..." />
+          </div>
+          <div class="form-field">
+            <label data-ar="نوع الاستفسار" data-en="Inquiry Type">نوع الاستفسار</label>
+            <select id="cTopic">
+              <option value="Electromechanical / MEP Project">مشروع إلكتروميكانيك / MEP</option>
+              <option value="BOQ & Costing">مراجعة مقايسة / تسعير</option>
+              <option value="BIM & Automation">أتمتة BIM / AutoLISP / Revit</option>
+              <option value="Other">أخرى</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label data-ar="الرسالة" data-en="Message">الرسالة</label>
+            <textarea id="cMsg" required placeholder="اكتب تفاصيل مختصرة عن المشروع أو الطلب..."></textarea>
+          </div>
+          <button type="submit" class="btn-accent" style="width:100%; justify-content:center;" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Mohamed Magdi El Metwaly El Sherbiny — Riyadh, KSA</span>
+      <span>magdi-sudo.github.io</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <h3 id="modalTitle" style="color:var(--primary); font-size:1.25rem;"></h3>
+          <div id="modalMeta" style="color:var(--accent); font-size:0.86rem; font-weight:600; margin-top:4px;"></div>
+        </div>
+        <button onclick="closeModal()">✕</button>
+      </div>
+      <p id="modalDesc" style="color:var(--muted); margin:12px 0 6px;"></p>
+      <ul id="modalBullets"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'mm_studio_data_v1';
+    let isAr = true;
+    let activeRegion = 'all';
+    let isStudioOpen = false;
+    let editIndex = null;
+    let stateData = { profile: {}, projects: [] };
+
+    const regionLabels = {
+      healthcare: { ar: 'طبي / مستشفيات', en: 'Healthcare' },
+      'makkah-jeddah': { ar: 'مكة وجدة', en: 'Makkah & Jeddah' },
+      riyadh: { ar: 'الرياض', en: 'Riyadh' },
+      towers: { ar: 'أبراج', en: 'Towers' }
+    };
+
+    async function loadInitialData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        stateData = JSON.parse(saved);
+        renderAll();
+        return;
+      }
+      try {
+        const res = await fetch('projects.json');
+        stateData = await res.json();
+      } catch (e) {
+        console.warn('Could not load projects.json', e);
+      }
+      renderAll();
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+    }
+
+    function renderAll() {
+      const p = stateData.profile || {};
+      if (p.name) document.getElementById('heroName').textContent = p.name;
+      if (p.role_ar || p.role_en) document.getElementById('heroRole').textContent = isAr ? p.role_ar : p.role_en;
+      if (p.company) document.getElementById('badgeText').textContent = `${p.company} — ${isAr ? (p.location_ar || '') : (p.location_en || '')}`;
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const list = activeRegion === 'all' ? stateData.projects : stateData.projects.filter(x => x.region === activeRegion);
+      grid.innerHTML = list.map((proj) => {
+        const idx = stateData.projects.indexOf(proj);
+        const cat = regionLabels[proj.region] ? (isAr ? regionLabels[proj.region].ar : regionLabels[proj.region].en) : proj.region;
+        const adminBtns = isStudioOpen ? `
+          <button onclick="editProject(${idx})">${isAr ? 'تعديل' : 'Edit'}</button>
+          <button onclick="deleteProject(${idx})">${isAr ? 'حذف' : 'Delete'}</button>
+        ` : '';
+        return `
+          <article class="project-card">
+            <div>
+              <div class="project-top"></div>
+              <div class="project-body">
+                <span class="project-cat">${cat}</span>
+                <h3>${isAr ? proj.arTitle : proj.enTitle}</h3>
+                <div class="project-meta">${isAr ? proj.arMeta : proj.enMeta}</div>
+                <p>${isAr ? proj.arDesc : proj.enDesc}</p>
+              </div>
+            </div>
+            <div class="project-foot">
+              <button class="btn-primary" onclick="openModal(${idx})">${isAr ? 'التفاصيل' : 'View Details'}</button>
+              ${adminBtns}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleStudio() {
+      isStudioOpen = !isStudioOpen;
+      document.getElementById('studioPanel').classList.toggle('open', isStudioOpen);
+      renderProjects();
+    }
+
+    function editProject(idx) {
+      const proj = stateData.projects[idx];
+      editIndex = idx;
+      isStudioOpen = true;
+      document.getElementById('studioPanel').classList.add('open');
+      document.getElementById('pTitleAr').value = proj.arTitle || '';
+      document.getElementById('pTitleEn').value = proj.enTitle || '';
+      document.getElementById('pRegion').value = proj.region || 'riyadh';
+      document.getElementById('pMetaAr').value = proj.arMeta || '';
+      document.getElementById('pMetaEn').value = proj.enMeta || '';
+      document.getElementById('pDescAr').value = proj.arDesc || '';
+      document.getElementById('pDescEn').value = proj.enDesc || '';
+      document.getElementById('pBulletsAr').value = (proj.arBullets || []).join(' | ');
+      document.getElementById('studioPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function addOrSaveProject() {
+      const bulletsAr = document.getElementById('pBulletsAr').value.split('|').map(s => s.trim()).filter(Boolean);
+      const item = {
+        id: 'proj-' + Date.now(),
+        region: document.getElementById('pRegion').value,
+        arTitle: document.getElementById('pTitleAr').value.trim() || 'مشروع جديد',
+        enTitle: document.getElementById('pTitleEn').value.trim() || 'New Project',
+        arMeta: document.getElementById('pMetaAr').value.trim() || 'إلكتروميكانيك',
+        enMeta: document.getElementById('pMetaEn').value.trim() || 'Electromechanical',
+        arDesc: document.getElementById('pDescAr').value.trim() || '',
+        enDesc: document.getElementById('pDescEn').value.trim() || '',
+        arBullets: bulletsAr,
+        enBullets: bulletsAr
+      };
+      if (editIndex !== null) {
+        stateData.projects[editIndex] = item;
+        editIndex = null;
+      } else {
+        stateData.projects.unshift(item);
+      }
+      saveLocal();
+      renderProjects();
+      showToast(isAr ? 'تم الحفظ محلياً' : 'Saved locally');
+    }
+
+    function deleteProject(idx) {
+      stateData.projects.splice(idx, 1);
+      saveLocal();
+      renderProjects();
+      showToast(isAr ? 'تم الحذف' : 'Deleted');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(stateData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'projects.json';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        stateData = JSON.parse(reader.result);
+        saveLocal();
+        renderAll();
+        showToast(isAr ? 'تم استيراد JSON' : 'JSON imported');
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      editIndex = null;
+      await loadInitialData();
+      showToast(isAr ? 'تمت الاستعادة' : 'Reset complete');
+    }
+
+    function filterProjects(region, btn) {
+      activeRegion = region;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects();
+    }
+
+    function openModal(idx) {
+      const p = stateData.projects[idx];
+      document.getElementById('modalTitle').textContent = isAr ? p.arTitle : p.enTitle;
+      document.getElementById('modalMeta').textContent = isAr ? p.arMeta : p.enMeta;
+      document.getElementById('modalDesc').textContent = isAr ? p.arDesc : p.enDesc;
+      const b = isAr ? (p.arBullets || []) : (p.enBullets || []);
+      document.getElementById('modalBullets').innerHTML = b.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'العربية';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+      renderAll();
+    }
+
+    function sendWhatsAppMsg(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const topic = document.getElementById('cTopic').value;
+      const msg = document.getElementById('cMsg').value.trim();
+      const text = encodeURIComponent(`Hello Eng. Mohamed Magdi,
+Name: ${name}
+Topic: ${topic}
+Message: ${msg}`);
+      window.open(`https://wa.me/966542312502?text=${text}`, '_blank');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(val) {
+      navigator.clipboard.writeText(val);
+      showToast(isAr ? 'تم النسخ: ' + val : 'Copied: ' + val);
+    }
+
+    loadInitialData();
+  </script>
+</body>
+</html>
